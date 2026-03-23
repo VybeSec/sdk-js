@@ -1,0 +1,51 @@
+{
+  "name": "@vybesec/sdk",
+  "version": "0.1.10",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:cdn": "mkdir -p dist/v1 && esbuild src/index.ts --bundle --format=iife --global-name=VybeSec --minify --sourcemap --outfile=dist/v1/sdk.js",
+    "build:all": "bun run build && bun run build:cdn",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'lint not configured yet'"
+  },
+  "dependencies": {
+    "@vybesec/types": "0.1.10",
+    "rrweb": "^2.0.0-alpha.17",
+    "web-vitals": "^4.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.9",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3"
+  },
+  "description": "VybeSec browser SDK for error and security monitoring.",
+  "keywords": [
+    "vybesec",
+    "error-monitoring",
+    "security",
+    "observability",
+    "sdk",
+    "javascript",
+    "browser"
+  ]
+}
