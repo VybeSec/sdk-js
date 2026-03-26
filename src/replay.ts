@@ -33,13 +33,21 @@ export class ReplayCapture {
         email: true,
         tel: true,
         text: true,
-        number: false,
-        search: false
+        number: true,
+        search: true,
+        textarea: true,
+        url: true
       },
       blockClass: "vybesec-block",
+      blockSelector:
+        '[data-vybesec-block],[data-sensitive="true"],input[name*="password" i],input[name*="token" i],input[name*="secret" i],input[name*="ssn" i],input[name*="card" i],input[name*="cvv" i]',
       maskTextClass: "vybesec-mask",
+      maskTextSelector:
+        '[data-vybesec-mask],[data-sensitive="true"],[data-private="true"]',
       ignoreClass: "vybesec-ignore",
       recordCrossOriginIframes: false,
+      // Keep a fresh full snapshot in the rolling buffer so replays stay playable.
+      checkoutEveryNms: 15_000,
       sampling: {
         mousemove: 100,
         scroll: 150,
