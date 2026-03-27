@@ -3,6 +3,17 @@
 Browser SDK for sending VybeSec events to your ingest endpoint.
 This package is **browser-only** (not intended for Node.js or React Native yet).
 
+## Server SDK inventory
+
+- Node.js: `@vybesec/node`
+- Supabase Deno: `@vybesec/deno`
+- Cloudflare Workers: `@vybesec/cloudflare`
+- Python: `vybesec` (PyPI)
+- Go: `github.com/vybesec/vybesec-go`
+- Ruby: `vybesec` (RubyGems)
+- PHP: `vybesec/sdk` (Composer)
+- Rust: `vybesec` (crates.io)
+
 ## Install (npm)
 
 ```bash
@@ -31,7 +42,7 @@ captureEvent({
 ## CDN (script tag)
 
 ```html
-<script src="https://cdn.eazipost.com/v1/sdk.js"></script>
+<script src="https://cdn.vybesec.com/v1/sdk.js?v=20260326"></script>
 <script>
   VybeSec.init({
     key: "pk_xxxxxxxxxxxxxxxx",
